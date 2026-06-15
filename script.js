@@ -5,28 +5,43 @@
 // Environment variables container
 let TMDB_API_KEY = "";
 
-// Helper to load and parse the client-side .env file dynamically
+// Helper to load and parse environment keys dynamically (tries env.json first, then .env)
 async function loadEnv() {
+  // 1. Try fetching env.json (compatible with all standard static web servers)
   try {
-    const response = await fetch('.env');
-    if (!response.ok) return {};
-    const text = await response.text();
-    const env = {};
-    text.split('\n').forEach(line => {
-      const trimmed = line.trim();
-      if (!trimmed || trimmed.startsWith('#')) return;
-      const parts = trimmed.split('=');
-      if (parts.length >= 2) {
-        const key = parts[0].trim();
-        const value = parts.slice(1).join('=').trim().replace(/^['"]|['"]$/g, '');
-        env[key] = value;
+    const jsonResponse = await fetch('env.json');
+    if (jsonResponse.ok) {
+      const data = await jsonResponse.json();
+      if (data && data.TMDB_API_KEY) {
+        return data;
       }
-    });
-    return env;
+    }
   } catch (err) {
-    console.warn("Could not load .env file:", err);
-    return {};
+    // Silent fail, try fallback
   }
+
+  // 2. Try fetching .env (some basic servers block files starting with a dot)
+  try {
+    const envResponse = await fetch('.env');
+    if (envResponse.ok) {
+      const text = await envResponse.text();
+      const env = {};
+      text.split('\n').forEach(line => {
+        const trimmed = line.trim();
+        if (!trimmed || trimmed.startsWith('#')) return;
+        const parts = trimmed.split('=');
+        if (parts.length >= 2) {
+          const key = parts[0].trim();
+          const value = parts.slice(1).join('=').trim().replace(/^['"]|['"]$/g, '');
+          env[key] = value;
+        }
+      });
+      return env;
+    }
+  } catch (err) {
+    console.warn("Could not load env.json or .env config files:", err);
+  }
+  return {};
 }
 
 document.addEventListener('DOMContentLoaded', async () => {

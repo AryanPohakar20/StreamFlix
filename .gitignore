@@ -1,5 +1,6 @@
 # StreamFlix Local Environment Keys (Do not commit to version control!)
 .env
+env.json
 
 # Dependency Directories
 node_modules/
