@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Explore high-stakes action movies. Stream John Wick, The Dark Knight, and Vikram Vedha on StreamFlix.">
+  <title>Action Collection - StreamFlix</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+
+  <!-- Floating Particles Canvas -->
+  <canvas id="particle-canvas"></canvas>
+
+  <!-- Navigation Bar -->
+  <nav class="navbar scrolled" id="main-navbar">
+    <div class="container nav-container">
+      <a href="index.html" class="btn btn-secondary btn-sm" id="btn-back">
+        <i data-lucide="arrow-left" style="width: 16px; height: 16px;"></i>
+        <span>Back to Home</span>
+      </a>
+      <a href="index.html" class="logo" id="nav-logo">
+        STREAM<span>FLIX</span>
+      </a>
+    </div>
+  </nav>
+
+  <!-- Hero Spotlight for Action -->
+  <section class="hero" id="action-spotlight" style="min-height: 80vh; height: 80vh; padding-top: 100px;">
+    <div class="hero-backdrop-container">
+      <img src="https://images.unsplash.com/photo-1534447677768-be436bb09401?q=80&w=1200&auto=format&fit=crop" 
+           alt="The Dark Knight Spotlight Backdrop" 
+           class="hero-backdrop" 
+           id="hero-bg-img">
+      <div class="hero-overlay"></div>
+    </div>
+    
+    <div class="ambient-glow glow-red" style="width: 400px; height: 400px; right: 5%; top: 10%;"></div>
+    
+    <div class="container">
+      <div class="hero-content reveal revealed" style="text-align: left; margin: 0;">
+        <div class="hero-badge">
+          <i data-lucide="sparkles" style="width: 14px; height: 14px;"></i>
+          <span>Featured Pick</span>
+        </div>
+        <h1 class="hero-title" style="font-size: clamp(2.2rem, 4.5vw, 3.5rem);">The Dark Knight</h1>
+        <p class="hero-subtitle" style="font-size: clamp(1rem, 2vw, 1.4rem); margin-bottom: 12px;">Why So Serious?</p>
+        <p class="hero-desc" style="margin: 0 0 24px 0; max-width: 550px;">When the menace known as the Joker wreaks havoc and chaos on Gotham City, Batman must accept one of the greatest psychological and physical challenges of his life to fight injustice.</p>
+        
+        <div class="originals-btns">
+          <button class="btn btn-primary" onclick="alert('Playing The Dark Knight...')">
+            <i data-lucide="play" fill="currentColor"></i>
+            <span>Watch Now</span>
+          </button>
+          <button class="btn btn-secondary" onclick="alert('Added to your watch list.')">
+            <i data-lucide="plus"></i>
+            <span>Add to List</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Action Movies Grid Section -->
+  <section class="collection-grid" style="padding-top: 40px;">
+    <div class="container">
+      <div class="section-header reveal revealed">
+        <div class="section-title-wrap">
+          <span class="section-tag">Adrenaline Rush</span>
+          <h2 class="section-title">Blockbuster Action</h2>
+        </div>
+      </div>
+
+      <div class="movies-grid reveal revealed">
+        <!-- Movie 1 -->
+        <div class="movie-card">
+          <img src="https://images.unsplash.com/photo-1593032465175-481ac7f401a0?q=80&w=400&auto=format&fit=crop" alt="John Wick Poster">
+          <div class="movie-card-overlay">
+            <div class="card-play-btn"><i data-lucide="play" fill="currentColor"></i></div>
+            <h3 class="card-title">John Wick</h3>
+            <div class="card-meta">
+              <span class="card-rating"><i data-lucide="star" fill="currentColor" style="width: 12px; height: 12px;"></i> 7.5</span>
+              <span>2014</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Movie 2 -->
+        <div class="movie-card">
+          <img src="https://images.unsplash.com/photo-1534447677768-be436bb09401?q=80&w=400&auto=format&fit=crop" alt="The Dark Knight Poster">
+          <div class="movie-card-overlay">
+            <div class="card-play-btn"><i data-lucide="play" fill="currentColor"></i></div>
+            <h3 class="card-title">The Dark Knight</h3>
+            <div class="card-meta">
+              <span class="card-rating"><i data-lucide="star" fill="currentColor" style="width: 12px; height: 12px;"></i> 9.0</span>
+              <span>2008</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Movie 3 -->
+        <div class="movie-card">
+          <img src="https://images.unsplash.com/photo-1519074002996-a69e7ac46a42?q=80&w=400&auto=format&fit=crop" alt="Top Gun: Maverick Poster">
+          <div class="movie-card-overlay">
+            <div class="card-play-btn"><i data-lucide="play" fill="currentColor"></i></div>
+            <h3 class="card-title">Top Gun: Maverick</h3>
+            <div class="card-meta">
+              <span class="card-rating"><i data-lucide="star" fill="currentColor" style="width: 12px; height: 12px;"></i> 8.2</span>
+              <span>2022</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Movie 4 -->
+        <div class="movie-card">
+          <img src="https://images.unsplash.com/photo-1508974239320-0a029497e820?q=80&w=400&auto=format&fit=crop" alt="Mission: Impossible – Fallout Poster">
+          <div class="movie-card-overlay">
+            <div class="card-play-btn"><i data-lucide="play" fill="currentColor"></i></div>
+            <h3 class="card-title">MI: Fallout</h3>
+            <div class="card-meta">
+              <span class="card-rating"><i data-lucide="star" fill="currentColor" style="width: 12px; height: 12px;"></i> 7.7</span>
+              <span>2018</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Movie 5 -->
+        <div class="movie-card">
+          <img src="https://images.unsplash.com/photo-1559893088-c0787ebfc084?q=80&w=400&auto=format&fit=crop" alt="Extraction Poster">
+          <div class="movie-card-overlay">
+            <div class="card-play-btn"><i data-lucide="play" fill="currentColor"></i></div>
+            <h3 class="card-title">Extraction</h3>
+            <div class="card-meta">
+              <span class="card-rating"><i data-lucide="star" fill="currentColor" style="width: 12px; height: 12px;"></i> 6.8</span>
+              <span>2020</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Movie 6 -->
+        <div class="movie-card">
+          <img src="https://images.unsplash.com/photo-1511919884226-fd3cad34687c?q=80&w=400&auto=format&fit=crop" alt="War Poster">
+          <div class="movie-card-overlay">
+            <div class="card-play-btn"><i data-lucide="play" fill="currentColor"></i></div>
+            <h3 class="card-title">War</h3>
+            <div class="card-meta">
+              <span class="card-rating"><i data-lucide="star" fill="currentColor" style="width: 12px; height: 12px;"></i> 6.5</span>
+              <span>2019</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Movie 7 -->
+        <div class="movie-card">
+          <img src="https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?q=80&w=400&auto=format&fit=crop" alt="Pathaan Poster">
+          <div class="movie-card-overlay">
+            <div class="card-play-btn"><i data-lucide="play" fill="currentColor"></i></div>
+            <h3 class="card-title">Pathaan</h3>
+            <div class="card-meta">
+              <span class="card-rating"><i data-lucide="star" fill="currentColor" style="width: 12px; height: 12px;"></i> 5.8</span>
+              <span>2023</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Movie 8 -->
+        <div class="movie-card">
+          <img src="https://images.unsplash.com/photo-1559893088-c0787ebfc084?q=80&w=400&auto=format&fit=crop" alt="Kill Poster">
+          <div class="movie-card-overlay">
+            <div class="card-play-btn"><i data-lucide="play" fill="currentColor"></i></div>
+            <h3 class="card-title">Kill</h3>
+            <div class="card-meta">
+              <span class="card-rating"><i data-lucide="star" fill="currentColor" style="width: 12px; height: 12px;"></i> 7.6</span>
+              <span>2024</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Movie 9 -->
+        <div class="movie-card">
+          <img src="https://images.unsplash.com/photo-1509114397022-ed747cca3f65?q=80&w=400&auto=format&fit=crop" alt="Vikram Vedha Poster">
+          <div class="movie-card-overlay">
+            <div class="card-play-btn"><i data-lucide="play" fill="currentColor"></i></div>
+            <h3 class="card-title">Vikram Vedha</h3>
+            <div class="card-meta">
+              <span class="card-rating"><i data-lucide="star" fill="currentColor" style="width: 12px; height: 12px;"></i> 8.2</span>
+              <span>2017</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Action Webseries Grid Section -->
+  <section class="collection-grid" style="padding-top: 0; padding-bottom: 60px;">
+    <div class="container">
+      <div class="section-header reveal">
+        <div class="section-title-wrap">
+          <span class="section-tag">Bingeworthy</span>
+          <h2 class="section-title">Trending Action Series</h2>
+        </div>
+      </div>
+
+      <div class="movies-grid reveal">
+        <!-- Series 1 -->
+        <div class="movie-card">
+          <img src="https://images.unsplash.com/photo-1518709268805-4e9042af9f23?q=80&w=400&auto=format&fit=crop" alt="Money Heist Poster">
+          <div class="movie-card-overlay">
+            <div class="card-play-btn"><i data-lucide="play" fill="currentColor"></i></div>
+            <h3 class="card-title">Money Heist</h3>
+            <div class="card-meta">
+              <span class="card-rating"><i data-lucide="star" fill="currentColor" style="width: 12px; height: 12px;"></i> 8.2</span>
+              <span>2017</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Series 2 -->
+        <div class="movie-card">
+          <img src="https://images.unsplash.com/photo-1509114397022-ed747cca3f65?q=80&w=400&auto=format&fit=crop" alt="Sacred Games Poster">
+          <div class="movie-card-overlay">
+            <div class="card-play-btn"><i data-lucide="play" fill="currentColor"></i></div>
+            <h3 class="card-title">Sacred Games</h3>
+            <div class="card-meta">
+              <span class="card-rating"><i data-lucide="star" fill="currentColor" style="width: 12px; height: 12px;"></i> 8.5</span>
+              <span>2018</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Series 3 -->
+        <div class="movie-card">
+          <img src="https://images.unsplash.com/photo-1440404653325-ab127d49abc1?q=80&w=400&auto=format&fit=crop" alt="The Railway Men Poster">
+          <div class="movie-card-overlay">
+            <div class="card-play-btn"><i data-lucide="play" fill="currentColor"></i></div>
+            <h3 class="card-title">The Railway Men</h3>
+            <div class="card-meta">
+              <span class="card-rating"><i data-lucide="star" fill="currentColor" style="width: 12px; height: 12px;"></i> 8.5</span>
+              <span>2023</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer" style="padding: 40px 0;">
+    <div class="container" style="text-align: center;">
+      <p class="copyright">&copy; 2026 StreamFlix. All rights reserved. Designed for immersive Action collection.</p>
+    </div>
+  </footer>
+
+  <script src="data.js"></script><script src="script.js"></script>
+</body>
+</html>

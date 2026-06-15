@@ -1,0 +1,950 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="StreamFlix - Unlimited Movies, TV Shows, and originals. Stream in Ultra HD, download and watch offline. Get started today.">
+  <title>StreamFlix - Unlimited Movies, TV Shows, and Premium Entertainment</title>
+  
+  <!-- CSS Stylesheet -->
+  <link rel="stylesheet" href="style.css">
+  
+  <!-- Lucide Icons CDN -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+
+  <!-- Floating Particles Background Canvas -->
+  <canvas id="particle-canvas"></canvas>
+
+  <!-- ==================== 1. NAVIGATION BAR ==================== -->
+  <nav class="navbar" id="main-navbar">
+    <div class="container nav-container">
+      <a href="#home" class="logo" id="nav-logo">
+        STREAM<span>FLIX</span>
+      </a>
+      
+      <ul class="nav-menu" id="nav-menu-links">
+        <li class="nav-item active"><a href="#home">Home</a></li>
+        <li class="nav-item"><a href="#trending">Movies</a></li>
+        <li class="nav-item"><a href="#webseries">Series</a></li>
+        <li class="nav-item"><a href="#pricing">My List</a></li>
+      </ul>
+      
+      <div class="nav-actions">
+        <!-- Search Action -->
+        <button class="nav-icon" id="search-toggle" aria-label="Search">
+          <i data-lucide="search"></i>
+        </button>
+        
+        <!-- Language Selector -->
+        <div class="lang-select-wrapper">
+          <i data-lucide="globe"></i>
+          <select class="lang-select" id="lang-selector" aria-label="Language Selector">
+            <option value="en">English</option>
+            <option value="es">Español</option>
+            <option value="hi">हिन्दी</option>
+            <option value="fr">Français</option>
+          </select>
+        </div>
+        
+        <!-- Hamburger Menu Toggle (Mobile) -->
+        <button class="menu-toggle" id="mobile-menu-toggle" aria-label="Toggle navigation menu">
+          <i data-lucide="menu"></i>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+
+  <!-- ==================== 2. HERO SECTION ==================== -->
+  <section class="hero" id="home">
+    <div class="hero-backdrop-container">
+      <img src="https://images.unsplash.com/photo-1536440136628-849c177e76a1?q=80&w=1600&auto=format&fit=crop" 
+           alt="Cinematic movie reel spotlight backdrop" 
+           class="hero-backdrop" 
+           id="hero-bg-img">
+      <div class="hero-overlay"></div>
+    </div>
+    
+    <!-- Ambient Glow Nodes -->
+    <div class="ambient-glow glow-red"></div>
+    <div class="ambient-glow glow-blue"></div>
+    
+    <div class="container">
+      <div class="hero-content reveal">
+        <div class="hero-badge">
+          <i data-lucide="sparkles" style="width: 14px; height: 14px;"></i>
+          <span>Streaming Live Now</span>
+        </div>
+        <h1 class="hero-title">Unlimited Movies, TV Shows and Entertainment</h1>
+        <p class="hero-subtitle">Watch anywhere. Cancel anytime.</p>
+        <p class="hero-desc">Join millions of viewers enjoying premium entertainment on any device. Experience high definition cinema right at your fingertips.</p>
+        
+        <div class="hero-cta-group">
+          <form class="email-form" id="hero-email-form" onsubmit="event.preventDefault(); alert('Email registration successful! Welcome to StreamFlix.');">
+            <input type="email" placeholder="Enter your email address" required aria-label="Email address">
+            <button type="submit" class="btn btn-primary">
+              <span>Get Started</span>
+              <i data-lucide="arrow-right"></i>
+            </button>
+          </form>
+          <p class="hero-cta-desc">Ready to watch? Enter your email to create or restart your membership.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ==================== 3. TRENDING MOVIES SECTION ==================== -->
+  <section class="trending" id="trending">
+    <div class="container">
+      <div class="section-header reveal">
+        <div class="section-title-wrap">
+          <span class="section-tag">Hot & Fresh</span>
+          <h2 class="section-title">Trending Movies </h2>
+        </div>
+        <div class="carousel-controls">
+          <button class="carousel-btn" id="carousel-prev" aria-label="Scroll left">
+            <i data-lucide="chevron-left"></i>
+          </button>
+          <button class="carousel-btn" id="carousel-next" aria-label="Scroll right">
+            <i data-lucide="chevron-right"></i>
+          </button>
+        </div>
+      </div>
+      
+      <div class="carousel-wrapper reveal reveal-delay-1" id="trending-carousel">
+        <!-- Pick 1: Interstellar -->
+        <div class="movie-card">
+          <img src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?q=80&w=400&auto=format&fit=crop" alt="Interstellar Poster">
+          <div class="movie-card-overlay">
+            <div class="card-play-btn"><i data-lucide="play" fill="currentColor"></i></div>
+            <h3 class="card-title">Interstellar</h3>
+            <div class="card-meta">
+              <span class="card-rating"><i data-lucide="star" fill="currentColor" style="width: 12px; height: 12px;"></i> 8.7</span>
+              <span>2014</span>
+              <span class="genre-tag" style="padding: 1px 6px; font-size: 0.65rem;">Sci-Fi</span>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Pick 2: The Dark Knight -->
+        <div class="movie-card">
+          <img src="https://images.unsplash.com/photo-1534447677768-be436bb09401?q=80&w=400&auto=format&fit=crop" alt="The Dark Knight Poster">
+          <div class="movie-card-overlay">
+            <div class="card-play-btn"><i data-lucide="play" fill="currentColor"></i></div>
+            <h3 class="card-title">The Dark Knight</h3>
+            <div class="card-meta">
+              <span class="card-rating"><i data-lucide="star" fill="currentColor" style="width: 12px; height: 12px;"></i> 9.0</span>
+              <span>2008</span>
+              <span class="genre-tag" style="padding: 1px 6px; font-size: 0.65rem;">Action</span>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Pick 3: 3 Idiots -->
+        <div class="movie-card">
+          <img src="https://images.unsplash.com/photo-1523050854058-8df90110c9f1?q=80&w=400&auto=format&fit=crop" alt="3 Idiots Poster">
+          <div class="movie-card-overlay">
+            <div class="card-play-btn"><i data-lucide="play" fill="currentColor"></i></div>
+            <h3 class="card-title">3 Idiots</h3>
+            <div class="card-meta">
+              <span class="card-rating"><i data-lucide="star" fill="currentColor" style="width: 12px; height: 12px;"></i> 8.4</span>
+              <span>2009</span>
+              <span class="genre-tag" style="padding: 1px 6px; font-size: 0.65rem;">Comedy</span>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Pick 4: Andhadhun -->
+        <div class="movie-card">
+          <img src="https://images.unsplash.com/photo-1520523839897-bd0b52f945a0?q=80&w=400&auto=format&fit=crop" alt="Andhadhun Poster">
+          <div class="movie-card-overlay">
+            <div class="card-play-btn"><i data-lucide="play" fill="currentColor"></i></div>
+            <h3 class="card-title">Andhadhun</h3>
+            <div class="card-meta">
+              <span class="card-rating"><i data-lucide="star" fill="currentColor" style="width: 12px; height: 12px;"></i> 8.2</span>
+              <span>2018</span>
+              <span class="genre-tag" style="padding: 1px 6px; font-size: 0.65rem;">Thriller</span>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Pick 5: Tumbbad -->
+        <div class="movie-card">
+          <img src="https://images.unsplash.com/photo-1518709268805-4e9042af9f23?q=80&w=400&auto=format&fit=crop" alt="Tumbbad Poster">
+          <div class="movie-card-overlay">
+            <div class="card-play-btn"><i data-lucide="play" fill="currentColor"></i></div>
+            <h3 class="card-title">Tumbbad</h3>
+            <div class="card-meta">
+              <span class="card-rating"><i data-lucide="star" fill="currentColor" style="width: 12px; height: 12px;"></i> 8.2</span>
+              <span>2018</span>
+              <span class="genre-tag" style="padding: 1px 6px; font-size: 0.65rem;">Horror</span>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Pick 6: Spirited Away -->
+        <div class="movie-card">
+          <img src="https://images.unsplash.com/photo-1578632767115-351597cf2477?q=80&w=400&auto=format&fit=crop" alt="Spirited Away Poster">
+          <div class="movie-card-overlay">
+            <div class="card-play-btn"><i data-lucide="play" fill="currentColor"></i></div>
+            <h3 class="card-title">Spirited Away</h3>
+            <div class="card-meta">
+              <span class="card-rating"><i data-lucide="star" fill="currentColor" style="width: 12px; height: 12px;"></i> 8.6</span>
+              <span>2001</span>
+              <span class="genre-tag" style="padding: 1px 6px; font-size: 0.65rem;">Anime</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Pick 7: Dilwale Dulhania Le Jayenge -->
+        <div class="movie-card">
+          <img src="https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?q=80&w=400&auto=format&fit=crop" alt="DDLJ Poster">
+          <div class="movie-card-overlay">
+            <div class="card-play-btn"><i data-lucide="play" fill="currentColor"></i></div>
+            <h3 class="card-title">DDLJ</h3>
+            <div class="card-meta">
+              <span class="card-rating"><i data-lucide="star" fill="currentColor" style="width: 12px; height: 12px;"></i> 8.0</span>
+              <span>1995</span>
+              <span class="genre-tag" style="padding: 1px 6px; font-size: 0.65rem;">Romance</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Pick 8: Drishyam -->
+        <div class="movie-card">
+          <img src="https://images.unsplash.com/photo-1440404653325-ab127d49abc1?q=80&w=400&auto=format&fit=crop" alt="Drishyam Poster">
+          <div class="movie-card-overlay">
+            <div class="card-play-btn"><i data-lucide="play" fill="currentColor"></i></div>
+            <h3 class="card-title">Drishyam</h3>
+            <div class="card-meta">
+              <span class="card-rating"><i data-lucide="star" fill="currentColor" style="width: 12px; height: 12px;"></i> 8.2</span>
+              <span>2015</span>
+              <span class="genre-tag" style="padding: 1px 6px; font-size: 0.65rem;">Thriller</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Pick 9: Inception -->
+        <div class="movie-card">
+          <img src="https://images.unsplash.com/photo-1509198397868-475647b2a1e5?q=80&w=400&auto=format&fit=crop" alt="Inception Poster">
+          <div class="movie-card-overlay">
+            <div class="card-play-btn"><i data-lucide="play" fill="currentColor"></i></div>
+            <h3 class="card-title">Inception</h3>
+            <div class="card-meta">
+              <span class="card-rating"><i data-lucide="star" fill="currentColor" style="width: 12px; height: 12px;"></i> 8.8</span>
+              <span>2010</span>
+              <span class="genre-tag" style="padding: 1px 6px; font-size: 0.65rem;">Sci-Fi</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Pick 10: Kill -->
+        <div class="movie-card">
+          <img src="https://images.unsplash.com/photo-1559893088-c0787ebfc084?q=80&w=400&auto=format&fit=crop" alt="Kill Poster">
+          <div class="movie-card-overlay">
+            <div class="card-play-btn"><i data-lucide="play" fill="currentColor"></i></div>
+            <h3 class="card-title">Kill</h3>
+            <div class="card-meta">
+              <span class="card-rating"><i data-lucide="star" fill="currentColor" style="width: 12px; height: 12px;"></i> 7.6</span>
+              <span>2024</span>
+              <span class="genre-tag" style="padding: 1px 6px; font-size: 0.65rem;">Action</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Pick 11: Sita Ramam -->
+        <div class="movie-card">
+          <img src="https://images.unsplash.com/photo-1518199266791-5375a83190b7?q=80&w=400&auto=format&fit=crop" alt="Sita Ramam Poster">
+          <div class="movie-card-overlay">
+            <div class="card-play-btn"><i data-lucide="play" fill="currentColor"></i></div>
+            <h3 class="card-title">Sita Ramam</h3>
+            <div class="card-meta">
+              <span class="card-rating"><i data-lucide="star" fill="currentColor" style="width: 12px; height: 12px;"></i> 8.3</span>
+              <span>2022</span>
+              <span class="genre-tag" style="padding: 1px 6px; font-size: 0.65rem;">Romance</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Pick 12: Vikram Vedha -->
+        <div class="movie-card">
+          <img src="https://images.unsplash.com/photo-1509114397022-ed747cca3f65?q=80&w=400&auto=format&fit=crop" alt="Vikram Vedha Poster">
+          <div class="movie-card-overlay">
+            <div class="card-play-btn"><i data-lucide="play" fill="currentColor"></i></div>
+            <h3 class="card-title">Vikram Vedha</h3>
+            <div class="card-meta">
+              <span class="card-rating"><i data-lucide="star" fill="currentColor" style="width: 12px; height: 12px;"></i> 8.2</span>
+              <span>2017</span>
+              <span class="genre-tag" style="padding: 1px 6px; font-size: 0.65rem;">Action</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ==================== 4. TRENDING WEBSERIES SECTION ==================== -->
+  <section class="trending" id="webseries">
+    <!-- Spotlight Glow -->
+    <div class="ambient-glow glow-blue" style="width: 500px; height: 500px; right: -10%; top: 10%; opacity: 0.25;"></div>
+    
+    <div class="container">
+      <div class="section-header reveal">
+        <div class="section-title-wrap">
+          <span class="section-tag">Most Watched</span>
+          <h2 class="section-title">Trending Webseries</h2>
+        </div>
+        <div class="carousel-controls">
+          <button class="carousel-btn" id="series-prev" aria-label="Scroll left">
+            <i data-lucide="chevron-left"></i>
+          </button>
+          <button class="carousel-btn" id="series-next" aria-label="Scroll right">
+            <i data-lucide="chevron-right"></i>
+          </button>
+        </div>
+      </div>
+      
+      <div class="carousel-wrapper reveal reveal-delay-1" id="series-carousel">
+        <!-- Series 1: Stranger Things -->
+        <div class="movie-card">
+          <img src="https://images.unsplash.com/photo-1509198397868-475647b2a1e5?q=80&w=400&auto=format&fit=crop" alt="Stranger Things Poster">
+          <div class="movie-card-overlay">
+            <div class="card-play-btn"><i data-lucide="play" fill="currentColor"></i></div>
+            <h3 class="card-title">Stranger Things</h3>
+            <div class="card-meta">
+              <span class="card-rating"><i data-lucide="star" fill="currentColor" style="width: 12px; height: 12px;"></i> 8.7</span>
+              <span>2016</span>
+              <span class="genre-tag" style="padding: 1px 6px; font-size: 0.65rem;">Sci-Fi</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Series 2: Sacred Games -->
+        <div class="movie-card">
+          <img src="https://images.unsplash.com/photo-1509114397022-ed747cca3f65?q=80&w=400&auto=format&fit=crop" alt="Sacred Games Poster">
+          <div class="movie-card-overlay">
+            <div class="card-play-btn"><i data-lucide="play" fill="currentColor"></i></div>
+            <h3 class="card-title">Sacred Games</h3>
+            <div class="card-meta">
+              <span class="card-rating"><i data-lucide="star" fill="currentColor" style="width: 12px; height: 12px;"></i> 8.5</span>
+              <span>2018</span>
+              <span class="genre-tag" style="padding: 1px 6px; font-size: 0.65rem;">Crime</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Series 3: Squid Game -->
+        <div class="movie-card">
+          <img src="https://images.unsplash.com/photo-1526470608268-f674ce90ebd4?q=80&w=400&auto=format&fit=crop" alt="Squid Game Poster">
+          <div class="movie-card-overlay">
+            <div class="card-play-btn"><i data-lucide="play" fill="currentColor"></i></div>
+            <h3 class="card-title">Squid Game</h3>
+            <div class="card-meta">
+              <span class="card-rating"><i data-lucide="star" fill="currentColor" style="width: 12px; height: 12px;"></i> 8.0</span>
+              <span>2021</span>
+              <span class="genre-tag" style="padding: 1px 6px; font-size: 0.65rem;">Thriller</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Series 4: Delhi Crime -->
+        <div class="movie-card">
+          <img src="https://images.unsplash.com/photo-1509198397868-475647b2a1e5?q=80&w=400&auto=format&fit=crop" alt="Delhi Crime Poster">
+          <div class="movie-card-overlay">
+            <div class="card-play-btn"><i data-lucide="play" fill="currentColor"></i></div>
+            <h3 class="card-title">Delhi Crime</h3>
+            <div class="card-meta">
+              <span class="card-rating"><i data-lucide="star" fill="currentColor" style="width: 12px; height: 12px;"></i> 8.5</span>
+              <span>2019</span>
+              <span class="genre-tag" style="padding: 1px 6px; font-size: 0.65rem;">Drama</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Series 5: Wednesday -->
+        <div class="movie-card">
+          <img src="https://images.unsplash.com/photo-1505635552518-3448ff116af3?q=80&w=400&auto=format&fit=crop" alt="Wednesday Poster">
+          <div class="movie-card-overlay">
+            <div class="card-play-btn"><i data-lucide="play" fill="currentColor"></i></div>
+            <h3 class="card-title">Wednesday</h3>
+            <div class="card-meta">
+              <span class="card-rating"><i data-lucide="star" fill="currentColor" style="width: 12px; height: 12px;"></i> 8.0</span>
+              <span>2022</span>
+              <span class="genre-tag" style="padding: 1px 6px; font-size: 0.65rem;">Mystery</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Series 6: Money Heist -->
+        <div class="movie-card">
+          <img src="https://images.unsplash.com/photo-1518709268805-4e9042af9f23?q=80&w=400&auto=format&fit=crop" alt="Money Heist Poster">
+          <div class="movie-card-overlay">
+            <div class="card-play-btn"><i data-lucide="play" fill="currentColor"></i></div>
+            <h3 class="card-title">Money Heist</h3>
+            <div class="card-meta">
+              <span class="card-rating"><i data-lucide="star" fill="currentColor" style="width: 12px; height: 12px;"></i> 8.2</span>
+              <span>2017</span>
+              <span class="genre-tag" style="padding: 1px 6px; font-size: 0.65rem;">Thriller</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Series 7: Kota Factory -->
+        <div class="movie-card">
+          <img src="https://images.unsplash.com/photo-1523050854058-8df90110c9f1?q=80&w=400&auto=format&fit=crop" alt="Kota Factory Poster">
+          <div class="movie-card-overlay">
+            <div class="card-play-btn"><i data-lucide="play" fill="currentColor"></i></div>
+            <h3 class="card-title">Kota Factory</h3>
+            <div class="card-meta">
+              <span class="card-rating"><i data-lucide="star" fill="currentColor" style="width: 12px; height: 12px;"></i> 9.0</span>
+              <span>2019</span>
+              <span class="genre-tag" style="padding: 1px 6px; font-size: 0.65rem;">Comedy</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Series 8: Dark -->
+        <div class="movie-card">
+          <img src="https://images.unsplash.com/photo-1509248961158-e54f6934749c?q=80&w=400&auto=format&fit=crop" alt="Dark Poster">
+          <div class="movie-card-overlay">
+            <div class="card-play-btn"><i data-lucide="play" fill="currentColor"></i></div>
+            <h3 class="card-title">Dark</h3>
+            <div class="card-meta">
+              <span class="card-rating"><i data-lucide="star" fill="currentColor" style="width: 12px; height: 12px;"></i> 8.7</span>
+              <span>2017</span>
+              <span class="genre-tag" style="padding: 1px 6px; font-size: 0.65rem;">Sci-Fi</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Series 9: The Railway Men -->
+        <div class="movie-card">
+          <img src="https://images.unsplash.com/photo-1440404653325-ab127d49abc1?q=80&w=400&auto=format&fit=crop" alt="The Railway Men Poster">
+          <div class="movie-card-overlay">
+            <div class="card-play-btn"><i data-lucide="play" fill="currentColor"></i></div>
+            <h3 class="card-title">The Railway Men</h3>
+            <div class="card-meta">
+              <span class="card-rating"><i data-lucide="star" fill="currentColor" style="width: 12px; height: 12px;"></i> 8.5</span>
+              <span>2023</span>
+              <span class="genre-tag" style="padding: 1px 6px; font-size: 0.65rem;">Drama</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ==================== 5. WHY CHOOSE STREAMFLIX SECTION ==================== -->
+  <section class="why-choose" id="features">
+    <div class="container">
+      <div class="section-header reveal" style="text-align: center; display: block; margin-bottom: 60px;">
+        <span class="section-tag" style="margin: 0 auto 8px;">Unmatched Value</span>
+        <h2 class="section-title">Why Choose StreamFlix?</h2>
+      </div>
+      
+      <div class="features-grid">
+        <!-- Feature 1 -->
+        <div class="feature-card reveal">
+          <div class="feature-icon-wrap">
+            <i data-lucide="tv"></i>
+          </div>
+          <h3 class="feature-title">Ultra HD Streaming</h3>
+          <p class="feature-desc">Experience cinema-grade entertainment in 4K HDR, Dolby Vision, and spatial audio that puts you in the middle of the action.</p>
+        </div>
+        
+        <!-- Feature 2 -->
+        <div class="feature-card reveal reveal-delay-1">
+          <div class="feature-icon-wrap">
+            <i data-lucide="download"></i>
+          </div>
+          <h3 class="feature-title">Download & Watch Offline</h3>
+          <p class="feature-desc">Easily download your favorite movies and series onto any mobile device or tablet to watch on plane rides or long commutes.</p>
+        </div>
+        
+        <!-- Feature 3 -->
+        <div class="feature-card reveal reveal-delay-2">
+          <div class="feature-icon-wrap">
+            <i data-lucide="smartphone"></i>
+          </div>
+          <h3 class="feature-title">Multi-Device Support</h3>
+          <p class="feature-desc">Stream simultaneously on your Smart TV, laptop, console, tablet, and smartphone without any buffering or stream drops.</p>
+        </div>
+        
+        <!-- Feature 4 -->
+        <div class="feature-card reveal reveal-delay-3">
+          <div class="feature-icon-wrap">
+            <i data-lucide="shield"></i>
+          </div>
+          <h3 class="feature-title">Personal Recommendations</h3>
+          <p class="feature-desc">Our smart recommendations engine learns what you like to suggest custom curated playlists matching your mood and interest.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ==================== 6. DEVICE COMPATIBILITY SECTION ==================== -->
+  <section class="compatibility">
+    <div class="container">
+      <div class="compat-wrap">
+        <div class="compat-content reveal">
+          <span class="section-tag">Watch Anywhere</span>
+          <h2 class="section-title">Enjoy Your Favorite Shows on Every Device</h2>
+          <p class="feature-desc" style="margin-top: 16px; font-size: 1.05rem;">StreamFlix is optimized for wide compatibility, allowing you to access premium content instantly on any screen size. Start watching on your phone during your transit and resume seamlessly on your Smart TV at home.</p>
+          
+          <div class="compat-list">
+            <!-- TV -->
+            <div class="compat-item">
+              <div class="compat-icon"><i data-lucide="tv"></i></div>
+              <div>
+                <h3 class="compat-item-title">Smart TVs</h3>
+                <p class="compat-item-desc">Apple TV, Android TV, Samsung, LG, FireTV, and more.</p>
+              </div>
+            </div>
+            
+            <!-- Consoles -->
+            <div class="compat-item">
+              <div class="compat-icon"><i data-lucide="gamepad-2"></i></div>
+              <div>
+                <h3 class="compat-item-title">Gaming Consoles</h3>
+                <p class="compat-item-desc">PlayStation 5, PlayStation 4, Xbox Series X/S, and Xbox One.</p>
+              </div>
+            </div>
+            
+            <!-- PCs / Mobile -->
+            <div class="compat-item">
+              <div class="compat-icon"><i data-lucide="laptop"></i></div>
+              <div>
+                <h3 class="compat-item-title">Laptops & Mobiles</h3>
+                <p class="compat-item-desc">Windows PC, macOS, Chromebook, iOS devices, and Android OS.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Interactive Showcase Mockups -->
+        <div class="compat-showcase reveal reveal-delay-2">
+          <!-- TV mockup -->
+          <div class="device-mockup mockup-tv">
+            <img src="https://images.unsplash.com/photo-1593305841991-05c297ba4575?q=80&w=600&auto=format&fit=crop" alt="TV rendering space landscape">
+          </div>
+          <!-- Laptop mockup -->
+          <div class="device-mockup mockup-laptop">
+            <img src="https://images.unsplash.com/photo-1588872657578-7efd1f1555ed?q=80&w=600&auto=format&fit=crop" alt="Laptop displaying video player mockup">
+          </div>
+          <!-- Tablet mockup -->
+          <div class="device-mockup mockup-tablet">
+            <img src="https://images.unsplash.com/photo-1544244015-0df4b3ffc6b0?q=80&w=600&auto=format&fit=crop" alt="Tablet displaying movie thumbnail details">
+          </div>
+          <!-- Mobile mockup -->
+          <div class="device-mockup mockup-mobile">
+            <img src="https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?q=80&w=600&auto=format&fit=crop" alt="Smartphone displaying video grid list">
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ==================== 7. TOP GENRES SECTION ==================== -->
+  <section class="genres">
+    <div class="container">
+      <div class="section-header reveal">
+        <div class="section-title-wrap">
+          <span class="section-tag">Diverse Collections</span>
+          <h2 class="section-title">Explore Top Genres</h2>
+        </div>
+      </div>
+      
+      <div class="genres-grid">
+        <!-- Action -->
+        <a href="action.html" class="genre-card reveal">
+          <img src="https://images.unsplash.com/photo-1559893088-c0787ebfc084?q=80&w=400&auto=format&fit=crop" alt="Action genre backdrop">
+          <div class="genre-card-overlay">
+            <h3 class="genre-card-title">Action</h3>
+            <p class="genre-card-desc">High stakes adventures and heavy firepower.</p>
+          </div>
+        </a>
+        
+        <!-- Comedy -->
+        <a href="comedy.html" class="genre-card reveal reveal-delay-1">
+          <img src="https://images.unsplash.com/photo-1517604931442-7e0c8ed2963c?q=80&w=400&auto=format&fit=crop" alt="Comedy genre backdrop">
+          <div class="genre-card-overlay">
+            <h3 class="genre-card-title">Comedy</h3>
+            <p class="genre-card-desc">Laughter, wit, and cheerful entertainment.</p>
+          </div>
+        </a>
+        
+        <!-- Thriller -->
+        <a href="thriller.html" class="genre-card reveal reveal-delay-2">
+          <img src="https://images.unsplash.com/photo-1509248961158-e54f6934749c?q=80&w=400&auto=format&fit=crop" alt="Thriller genre backdrop">
+          <div class="genre-card-overlay">
+            <h3 class="genre-card-title">Thriller</h3>
+            <p class="genre-card-desc">Edge-of-your-seat suspense and dark mysteries.</p>
+          </div>
+        </a>
+        
+        <!-- Romance -->
+        <a href="romance.html" class="genre-card reveal reveal-delay-3">
+          <img src="https://images.unsplash.com/photo-1518199266791-5375a83190b7?q=80&w=400&auto=format&fit=crop" alt="Romance genre backdrop">
+          <div class="genre-card-overlay">
+            <h3 class="genre-card-title">Romance</h3>
+            <p class="genre-card-desc">Heartwarming love stories and deep journeys.</p>
+          </div>
+        </a>
+        
+        <!-- Horror -->
+        <a href="horror.html" class="genre-card reveal">
+          <img src="https://images.unsplash.com/photo-1505635552518-3448ff116af3?q=80&w=400&auto=format&fit=crop" alt="Horror genre backdrop">
+          <div class="genre-card-overlay">
+            <h3 class="genre-card-title">Horror</h3>
+            <p class="genre-card-desc">Terrifying tales, hauntings, and chilling scares.</p>
+          </div>
+        </a>
+        
+        <!-- Anime -->
+        <a href="anime.html" class="genre-card reveal reveal-delay-1">
+          <img src="https://images.unsplash.com/photo-1578632767115-351597cf2477?q=80&w=400&auto=format&fit=crop" alt="Anime genre backdrop">
+          <div class="genre-card-overlay">
+            <h3 class="genre-card-title">Anime</h3>
+            <p class="genre-card-desc">Hand-drawn visuals and fantastic action.</p>
+          </div>
+        </a>
+        
+        <!-- Documentary -->
+        <a href="documentary.html" class="genre-card reveal reveal-delay-2">
+          <img src="https://images.unsplash.com/photo-1440404653325-ab127d49abc1?q=80&w=400&auto=format&fit=crop" alt="Documentary genre backdrop">
+          <div class="genre-card-overlay">
+            <h3 class="genre-card-title">Documentaries</h3>
+            <p class="genre-card-desc">Real-world investigative histories and biopics.</p>
+          </div>
+        </a>
+        
+        <!-- Sci-Fi -->
+        <a href="scifi.html" class="genre-card reveal reveal-delay-3">
+          <img src="https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?q=80&w=400&auto=format&fit=crop" alt="Sci-Fi genre backdrop">
+          <div class="genre-card-overlay">
+            <h3 class="genre-card-title">Sci-Fi</h3>
+            <p class="genre-card-desc">Space operas, future tech, and cosmic shifts.</p>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ==================== 8. TESTIMONIAL SECTION ==================== -->
+  <section class="testimonials">
+    <div class="container">
+      <div class="section-header reveal" style="text-align: center; display: block; margin-bottom: 60px;">
+        <span class="section-tag" style="margin: 0 auto 8px;">Viewer Reviews</span>
+        <h2 class="section-title">Loved by Millions Globally</h2>
+      </div>
+      
+      <div class="testimonials-grid">
+        <!-- Testimonial 1 -->
+        <div class="testimonial-card reveal">
+          <div class="testimonial-stars">
+            <i data-lucide="star" fill="currentColor"></i>
+            <i data-lucide="star" fill="currentColor"></i>
+            <i data-lucide="star" fill="currentColor"></i>
+            <i data-lucide="star" fill="currentColor"></i>
+            <i data-lucide="star" fill="currentColor"></i>
+          </div>
+          <p class="testimonial-text">"StreamFlix has completely replaced my cable. The 4K quality is stunning, and their original shows are absolutely addictive. The interface is incredibly fast and fluid!"</p>
+          <div class="testimonial-user">
+            <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?q=80&w=150&auto=format&fit=crop" alt="Sarah Jenkins portrait" class="testimonial-avatar">
+            <div>
+              <h4 class="testimonial-name">Sarah Jenkins</h4>
+              <p class="testimonial-role">Film Enthusiast</p>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Testimonial 2 -->
+        <div class="testimonial-card reveal reveal-delay-1">
+          <div class="testimonial-stars">
+            <i data-lucide="star" fill="currentColor"></i>
+            <i data-lucide="star" fill="currentColor"></i>
+            <i data-lucide="star" fill="currentColor"></i>
+            <i data-lucide="star" fill="currentColor"></i>
+            <i data-lucide="star" fill="currentColor"></i>
+          </div>
+          <p class="testimonial-text">"The offline download capability works beautifully on my tablet. I download seasons for my daily flight travels, and I've never experienced a single playback lag. Highly recommended!"</p>
+          <div class="testimonial-user">
+            <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=150&auto=format&fit=crop" alt="David Miller portrait" class="testimonial-avatar">
+            <div>
+              <h4 class="testimonial-name">David Miller</h4>
+              <p class="testimonial-role">Tech Consultant</p>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Testimonial 3 -->
+        <div class="testimonial-card reveal reveal-delay-2">
+          <div class="testimonial-stars">
+            <i data-lucide="star" fill="currentColor"></i>
+            <i data-lucide="star" fill="currentColor"></i>
+            <i data-lucide="star" fill="currentColor"></i>
+            <i data-lucide="star" fill="currentColor"></i>
+            <i data-lucide="star" fill="currentColor"></i>
+          </div>
+          <p class="testimonial-text">"Subscribing to the Premium Plan is worth every rupee. Watching on 4 screens concurrently means my parents, my sister, and I can all watch our favorites at once without issue."</p>
+          <div class="testimonial-user">
+            <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?q=80&w=150&auto=format&fit=crop" alt="Priya Sharma portrait" class="testimonial-avatar">
+            <div>
+              <h4 class="testimonial-name">Priya Sharma</h4>
+              <p class="testimonial-role">Creative Lead</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ==================== 9. FAQ SECTION ==================== -->
+  <section class="faq">
+    <div class="container">
+      <div class="section-header reveal" style="text-align: center; display: block; margin-bottom: 60px;">
+        <span class="section-tag" style="margin: 0 auto 8px;">Got Questions?</span>
+        <h2 class="section-title">Frequently Asked Questions</h2>
+      </div>
+      
+      <div class="faq-wrap reveal">
+        <!-- FAQ 1 -->
+        <div class="faq-item">
+          <button class="faq-question">
+            <span>What is StreamFlix?</span>
+            <i data-lucide="plus" class="faq-icon-toggle"></i>
+          </button>
+          <div class="faq-answer">
+            <p>StreamFlix is a premium digital streaming platform offering access to a vast catalog of blockbuster movies, award-winning series, documentaries, and exclusive StreamFlix Originals. Stream instantly on any web browser or connected device.</p>
+          </div>
+        </div>
+        
+        <!-- FAQ 2 -->
+        <div class="faq-item">
+          <button class="faq-question">
+            <span>How much does it cost?</span>
+            <i data-lucide="plus" class="faq-icon-toggle"></i>
+          </button>
+          <div class="faq-answer">
+            <p>We offer three flexible plans: Basic for ₹199/month, Standard for ₹499/month, and Premium for ₹799/month. There are absolutely no contracts, hidden fees, or extra advertising costs. Choose what suits your streaming needs.</p>
+          </div>
+        </div>
+        
+        <!-- FAQ 3 -->
+        <div class="faq-item">
+          <button class="faq-question">
+            <span>Can I cancel anytime?</span>
+            <i data-lucide="plus" class="faq-icon-toggle"></i>
+          </button>
+          <div class="faq-answer">
+            <p>Yes, StreamFlix is incredibly flexible. You can cancel your subscription online at any time with a single click in your profile settings. There are no cancellation penalties or exit costs; your access remains active until the end of your billing cycle.</p>
+          </div>
+        </div>
+        
+        <!-- FAQ 4 -->
+        <div class="faq-item">
+          <button class="faq-question">
+            <span>Can I watch offline?</span>
+            <i data-lucide="plus" class="faq-icon-toggle"></i>
+          </button>
+          <div class="faq-answer">
+            <p>Absolutely! The StreamFlix application on iOS, Android, and Windows allows you to download catalog movies and entire series seasons. Watch them offline on flights, subways, or when you want to save your internet bandwidth.</p>
+          </div>
+        </div>
+        
+        <!-- FAQ 5 -->
+        <div class="faq-item">
+          <button class="faq-question">
+            <span>Which devices are supported?</span>
+            <i data-lucide="plus" class="faq-icon-toggle"></i>
+          </button>
+          <div class="faq-answer">
+            <p>We support almost all connected screen devices. This includes Apple TV, Chromecast, PlayStation 5/4, Xbox consoles, smart TVs (Samsung, LG, Sony), laptops (macOS and Windows), Android smartphones, iPad, and iPhone.</p>
+          </div>
+        </div>
+        
+        <!-- FAQ 6 -->
+        <div class="faq-item">
+          <button class="faq-question">
+            <span>Do you offer a free trial?</span>
+            <i data-lucide="plus" class="faq-icon-toggle"></i>
+          </button>
+          <div class="faq-answer">
+            <p>To help you explore our award-winning library, we offer a 7-day risk-free preview period on standard credit cards. You can cancel within the first 7 days, and you will not be billed a single rupee.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ==================== 10. PRICING SECTION ==================== -->
+  <section class="pricing" id="pricing">
+    <div class="container">
+      <div class="section-header reveal" style="text-align: center; display: block; margin-bottom: 60px;">
+        <span class="section-tag" style="margin: 0 auto 8px;">Subscription Plans</span>
+        <h2 class="section-title">Choose the Plan That Fits You</h2>
+      </div>
+      
+      <div class="pricing-grid">
+        <!-- Basic Plan -->
+        <div class="price-card reveal">
+          <div class="price-header">
+            <h3 class="price-name">Basic</h3>
+            <div class="price-rate">₹199<span>/month</span></div>
+          </div>
+          <ul class="price-features">
+            <li><i data-lucide="check-circle-2" style="color: #10b981; width: 16px; height: 16px;"></i> 720p HD Video Quality</li>
+            <li><i data-lucide="check-circle-2" style="color: #10b981; width: 16px; height: 16px;"></i> Watch on 1 device at a time</li>
+            <li><i data-lucide="check-circle-2" style="color: #10b981; width: 16px; height: 16px;"></i> Mobile & Tablet support</li>
+            <li class="disabled"><i data-lucide="x-circle" style="color: #64748B; width: 16px; height: 16px;"></i> Watch on TV & Consoles</li>
+            <li class="disabled"><i data-lucide="x-circle" style="color: #64748B; width: 16px; height: 16px;"></i> Dolby Atmos Spatial Sound</li>
+          </ul>
+          <button class="btn btn-secondary w-full" onclick="alert('Proceeding with Basic subscription checkout.')">Choose Basic</button>
+        </div>
+        
+        <!-- Premium Plan (Featured) -->
+        <div class="price-card featured reveal reveal-delay-1">
+          <span class="price-badge">Most Popular</span>
+          <div class="price-header">
+            <h3 class="price-name">Premium</h3>
+            <div class="price-rate">₹799<span>/month</span></div>
+          </div>
+          <ul class="price-features">
+            <li><i data-lucide="check-circle-2" style="color: #10b981; width: 16px; height: 16px;"></i> 4K Ultra HD + HDR10</li>
+            <li><i data-lucide="check-circle-2" style="color: #10b981; width: 16px; height: 16px;"></i> Watch on 4 devices at a time</li>
+            <li><i data-lucide="check-circle-2" style="color: #10b981; width: 16px; height: 16px;"></i> Watch on all screen devices</li>
+            <li><i data-lucide="check-circle-2" style="color: #10b981; width: 16px; height: 16px;"></i> Dolby Atmos Spatial Sound</li>
+            <li><i data-lucide="check-circle-2" style="color: #10b981; width: 16px; height: 16px;"></i> Offline download support</li>
+          </ul>
+          <button class="btn btn-primary w-full" onclick="alert('Proceeding with Premium subscription checkout.')">Choose Premium</button>
+        </div>
+        
+        <!-- Standard Plan -->
+        <div class="price-card reveal reveal-delay-2">
+          <div class="price-header">
+            <h3 class="price-name">Standard</h3>
+            <div class="price-rate">₹499<span>/month</span></div>
+          </div>
+          <ul class="price-features">
+            <li><i data-lucide="check-circle-2" style="color: #10b981; width: 16px; height: 16px;"></i> 1080p Full HD Video Quality</li>
+            <li><i data-lucide="check-circle-2" style="color: #10b981; width: 16px; height: 16px;"></i> Watch on 2 devices at a time</li>
+            <li><i data-lucide="check-circle-2" style="color: #10b981; width: 16px; height: 16px;"></i> Watch on all screen devices</li>
+            <li class="disabled"><i data-lucide="x-circle" style="color: #64748B; width: 16px; height: 16px;"></i> Dolby Atmos Spatial Sound</li>
+            <li class="disabled"><i data-lucide="x-circle" style="color: #64748B; width: 16px; height: 16px;"></i> Offline download support</li>
+          </ul>
+          <button class="btn btn-secondary w-full" onclick="alert('Proceeding with Standard subscription checkout.')">Choose Standard</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ==================== 11. FINAL CTA SECTION ==================== -->
+  <section class="final-cta">
+    <!-- Center glow effect -->
+    <div class="ambient-glow glow-red"></div>
+    
+    <div class="container">
+      <div class="final-cta-content reveal">
+        <h2 class="final-cta-title">Ready to Start Watching?</h2>
+        <p class="final-cta-desc">Join millions of film lovers today. Enter your email to begin your risk-free trial or configure your active subscription.</p>
+        
+        <form class="email-form" id="final-email-form" onsubmit="event.preventDefault(); alert('Email registration successful! Welcome to StreamFlix.');">
+          <input type="email" placeholder="Enter your email address" required aria-label="Email address">
+          <button type="submit" class="btn btn-primary">
+            <span>Get Started</span>
+            <i data-lucide="arrow-right"></i>
+          </button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ==================== 12. FOOTER ==================== -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <!-- Brand Info -->
+        <div class="footer-brand">
+          <a href="#home" class="logo">
+            STREAM<span>FLIX</span>
+          </a>
+          <p class="footer-brand-desc">StreamFlix is a premium streaming ecosystem delivering 4K cinematic movies, originals, and series worldwide. Experience the next generation of entertainment.</p>
+          <div class="footer-socials">
+            <a href="https://instagram.com" class="social-link" target="_blank" aria-label="Instagram"><i data-lucide="instagram"></i></a>
+            <a href="https://facebook.com" class="social-link" target="_blank" aria-label="Facebook"><i data-lucide="facebook"></i></a>
+            <a href="https://twitter.com" class="social-link" target="_blank" aria-label="Twitter"><i data-lucide="twitter"></i></a>
+            <a href="https://youtube.com" class="social-link" target="_blank" aria-label="YouTube"><i data-lucide="youtube"></i></a>
+          </div>
+        </div>
+        
+        <!-- Company Columns -->
+        <div class="footer-col">
+          <h4>Company</h4>
+          <ul class="footer-links">
+            <li><a href="#home">About Us</a></li>
+            <li><a href="#home">Careers</a></li>
+            <li><a href="#home">Investor Relations</a></li>
+            <li><a href="#home">Press Center</a></li>
+          </ul>
+        </div>
+        
+        <!-- Support Columns -->
+        <div class="footer-col">
+          <h4>Support</h4>
+          <ul class="footer-links">
+            <li><a href="#home">Help Center</a></li>
+            <li><a href="#home">Contact Us</a></li>
+            <li><a href="#home">Speed Test</a></li>
+            <li><a href="#home">Redeem Cards</a></li>
+          </ul>
+        </div>
+        
+        <!-- Legal Columns -->
+        <div class="footer-col">
+          <h4>Legal</h4>
+          <ul class="footer-links">
+            <li><a href="#home">Privacy Policy</a></li>
+            <li><a href="#home">Terms of Service</a></li>
+            <li><a href="#home">Cookie Preferences</a></li>
+            <li><a href="#home">Legal Notices</a></li>
+          </ul>
+        </div>
+        
+        <!-- Newsletter column -->
+        <div class="footer-col footer-newsletter">
+          <h4>Stay Updated</h4>
+          <p class="footer-newsletter-desc">Subscribe to get notifications about upcoming originals releases and discounts.</p>
+          <form class="footer-newsletter-form" onsubmit="event.preventDefault(); alert('Subscribed to the newsletter successfully!');">
+            <input type="email" placeholder="Your email" required aria-label="Newsletter email">
+            <button type="submit" class="btn btn-primary btn-sm"><i data-lucide="arrow-right"></i></button>
+          </form>
+        </div>
+      </div>
+      
+      <div class="footer-bottom">
+        <p class="copyright">&copy; 2026 StreamFlix. All rights reserved. Designed for immersive OTT entertainment.</p>
+        <ul class="footer-bottom-links">
+          <li><a href="#home">Terms of Use</a></li>
+          <li><a href="#home">Privacy Statement</a></li>
+          <li><a href="#home">Ad Choices</a></li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Vanilla JavaScript File -->
+  <script src="data.js"></script><script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Stream anime movies. Watch Spirited Away, Your Name, and Akira on StreamFlix.">
+  <title>Anime Collection - StreamFlix</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+
+  <!-- Floating Particles Canvas -->
+  <canvas id="particle-canvas"></canvas>
+
+  <!-- Navigation Bar -->
+  <nav class="navbar scrolled" id="main-navbar">
+    <div class="container nav-container">
+      <a href="index.html" class="btn btn-secondary btn-sm" id="btn-back">
+        <i data-lucide="arrow-left" style="width: 16px; height: 16px;"></i>
+        <span>Back to Home</span>
+      </a>
+      <a href="index.html" class="logo" id="nav-logo">
+        STREAM<span>FLIX</span>
+      </a>
+    </div>
+  </nav>
+
+  <!-- Hero Spotlight for Anime -->
+  <section class="hero" id="anime-spotlight" style="min-height: 80vh; height: 80vh; padding-top: 100px;">
+    <div class="hero-backdrop-container">
+      <img src="https://images.unsplash.com/photo-1578632767115-351597cf2477?q=80&w=1200&auto=format&fit=crop" 
+           alt="Spirited Away Spotlight Backdrop" 
+           class="hero-backdrop" 
+           id="hero-bg-img">
+      <div class="hero-overlay"></div>
+    </div>
+    
+    <div class="ambient-glow glow-blue" style="width: 400px; height: 400px; right: 5%; top: 10%; opacity: 0.35;"></div>
+    
+    <div class="container">
+      <div class="hero-content reveal revealed" style="text-align: left; margin: 0;">
+        <div class="hero-badge" style="background: rgba(0, 85, 255, 0.15); border-color: rgba(0, 85, 255, 0.3); color: #4381ff;">
+          <i data-lucide="sparkles" style="width: 14px; height: 14px;"></i>
+          <span>Featured Pick</span>
+        </div>
+        <h1 class="hero-title" style="font-size: clamp(2.2rem, 4.5vw, 3.5rem);">Spirited Away</h1>
+        <p class="hero-subtitle" style="font-size: clamp(1rem, 2vw, 1.4rem); margin-bottom: 12px;">Into the world of spirits</p>
+        <p class="hero-desc" style="margin: 0 0 24px 0; max-width: 550px;">During her family's move to the suburbs, a sullen 10-year-old girl wanders into a world ruled by gods, witches, and spirits, where humans are changed into beasts.</p>
+        
+        <div class="originals-btns">
+          <button class="btn btn-primary" onclick="alert('Playing Spirited Away...')">
+            <i data-lucide="play" fill="currentColor"></i>
+            <span>Watch Now</span>
+          </button>
+          <button class="btn btn-secondary" onclick="alert('Added to your watch list.')">
+            <i data-lucide="plus"></i>
+            <span>Add to List</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Anime Movies Grid Section -->
+  <section class="collection-grid" style="padding-top: 40px;">
+    <div class="container">
+      <div class="section-header reveal revealed">
+        <div class="section-title-wrap">
+          <span class="section-tag">Cyberpunk & Fantasy</span>
+          <h2 class="section-title">Acclaimed Anime</h2>
+        </div>
+      </div>
+
+      <div class="movies-grid reveal revealed">
+        <!-- Movie 1 -->
+        <div class="movie-card">
+          <img src="https://images.unsplash.com/photo-1578632767115-351597cf2477?q=80&w=400&auto=format&fit=crop" alt="Spirited Away Poster">
+          <div class="movie-card-overlay">
+            <div class="card-play-btn"><i data-lucide="play" fill="currentColor"></i></div>
+            <h3 class="card-title">Spirited Away</h3>
+            <div class="card-meta">
+              <span class="card-rating"><i data-lucide="star" fill="currentColor" style="width: 12px; height: 12px;"></i> 8.6</span>
+              <span>2001</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Movie 2 -->
+        <div class="movie-card">
+          <img src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?q=80&w=400&auto=format&fit=crop" alt="Your Name Poster">
+          <div class="movie-card-overlay">
+            <div class="card-play-btn"><i data-lucide="play" fill="currentColor"></i></div>
+            <h3 class="card-title">Your Name</h3>
+            <div class="card-meta">
+              <span class="card-rating"><i data-lucide="star" fill="currentColor" style="width: 12px; height: 12px;"></i> 8.4</span>
+              <span>2016</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Movie 3 -->
+        <div class="movie-card">
+          <img src="https://images.unsplash.com/photo-1518199266791-5375a83190b7?q=80&w=400&auto=format&fit=crop" alt="A Silent Voice Poster">
+          <div class="movie-card-overlay">
+            <div class="card-play-btn"><i data-lucide="play" fill="currentColor"></i></div>
+            <h3 class="card-title">A Silent Voice</h3>
+            <div class="card-meta">
+              <span class="card-rating"><i data-lucide="star" fill="currentColor" style="width: 12px; height: 12px;"></i> 8.1</span>
+              <span>2016</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Movie 4 -->
+        <div class="movie-card">
+          <img src="https://images.unsplash.com/photo-1448375240586-882707db888b?q=80&w=400&auto=format&fit=crop" alt="Princess Mononoke Poster">
+          <div class="movie-card-overlay">
+            <div class="card-play-btn"><i data-lucide="play" fill="currentColor"></i></div>
+            <h3 class="card-title">Princess Mononoke</h3>
+            <div class="card-meta">
+              <span class="card-rating"><i data-lucide="star" fill="currentColor" style="width: 12px; height: 12px;"></i> 8.3</span>
+              <span>1997</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Movie 5 -->
+        <div class="movie-card">
+          <img src="https://images.unsplash.com/photo-1518709268805-4e9042af9f23?q=80&w=400&auto=format&fit=crop" alt="Howl's Moving Castle Poster">
+          <div class="movie-card-overlay">
+            <div class="card-play-btn"><i data-lucide="play" fill="currentColor"></i></div>
+            <h3 class="card-title">Howl's Castle</h3>
+            <div class="card-meta">
+              <span class="card-rating"><i data-lucide="star" fill="currentColor" style="width: 12px; height: 12px;"></i> 8.2</span>
+              <span>2004</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Movie 6 -->
+        <div class="movie-card">
+          <img src="https://images.unsplash.com/photo-1534274988757-a28bf1a57c17?q=80&w=400&auto=format&fit=crop" alt="Weathering With You Poster">
+          <div class="movie-card-overlay">
+            <div class="card-play-btn"><i data-lucide="play" fill="currentColor"></i></div>
+            <h3 class="card-title">Weathering With You</h3>
+            <div class="card-meta">
+              <span class="card-rating"><i data-lucide="star" fill="currentColor" style="width: 12px; height: 12px;"></i> 7.5</span>
+              <span>2019</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Movie 7 -->
+        <div class="movie-card">
+          <img src="https://images.unsplash.com/photo-1607604276583-eef5d076aa5f?q=80&w=400&auto=format&fit=crop" alt="Suzume Poster">
+          <div class="movie-card-overlay">
+            <div class="card-play-btn"><i data-lucide="play" fill="currentColor"></i></div>
+            <h3 class="card-title">Suzume</h3>
+            <div class="card-meta">
+              <span class="card-rating"><i data-lucide="star" fill="currentColor" style="width: 12px; height: 12px;"></i> 7.6</span>
+              <span>2022</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Movie 8 -->
+        <div class="movie-card">
+          <img src="https://images.unsplash.com/photo-1511919884226-fd3cad34687c?q=80&w=400&auto=format&fit=crop" alt="Akira Poster">
+          <div class="movie-card-overlay">
+            <div class="card-play-btn"><i data-lucide="play" fill="currentColor"></i></div>
+            <h3 class="card-title">Akira</h3>
+            <div class="card-meta">
+              <span class="card-rating"><i data-lucide="star" fill="currentColor" style="width: 12px; height: 12px;"></i> 8.0</span>
+              <span>1988</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Movie 9 -->
+        <div class="movie-card">
+          <img src="https://images.unsplash.com/photo-1578632767115-351597cf2477?q=80&w=400&auto=format&fit=crop" alt="The Boy and the Heron Poster">
+          <div class="movie-card-overlay">
+            <div class="card-play-btn"><i data-lucide="play" fill="currentColor"></i></div>
+            <h3 class="card-title">Boy & Heron</h3>
+            <div class="card-meta">
+              <span class="card-rating"><i data-lucide="star" fill="currentColor" style="width: 12px; height: 12px;"></i> 7.5</span>
+              <span>2023</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Anime Webseries Grid Section -->
+  <section class="collection-grid" style="padding-top: 0; padding-bottom: 60px;">
+    <div class="container">
+      <div class="section-header reveal">
+        <div class="section-title-wrap">
+          <span class="section-tag">Bingeworthy</span>
+          <h2 class="section-title">Trending Anime Series</h2>
+        </div>
+      </div>
+
+      <div class="movies-grid reveal">
+        <!-- Series 1 -->
+        <div class="movie-card">
+          <img src="https://images.unsplash.com/photo-1578632767115-351597cf2477?q=80&w=400&auto=format&fit=crop" alt="Death Note Poster">
+          <div class="movie-card-overlay">
+            <div class="card-play-btn"><i data-lucide="play" fill="currentColor"></i></div>
+            <h3 class="card-title">Death Note</h3>
+            <div class="card-meta">
+              <span class="card-rating"><i data-lucide="star" fill="currentColor" style="width: 12px; height: 12px;"></i> 9.0</span>
+              <span>2006</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Series 2 -->
+        <div class="movie-card">
+          <img src="https://images.unsplash.com/photo-1607604276583-eef5d076aa5f?q=80&w=400&auto=format&fit=crop" alt="Attack on Titan Poster">
+          <div class="movie-card-overlay">
+            <div class="card-play-btn"><i data-lucide="play" fill="currentColor"></i></div>
+            <h3 class="card-title">Attack on Titan</h3>
+            <div class="card-meta">
+              <span class="card-rating"><i data-lucide="star" fill="currentColor" style="width: 12px; height: 12px;"></i> 9.0</span>
+              <span>2013</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Series 3 -->
+        <div class="movie-card">
+          <img src="https://images.unsplash.com/photo-1578632767115-351597cf2477?q=80&w=400&auto=format&fit=crop" alt="Demon Slayer Poster">
+          <div class="movie-card-overlay">
+            <div class="card-play-btn"><i data-lucide="play" fill="currentColor"></i></div>
+            <h3 class="card-title">Demon Slayer</h3>
+            <div class="card-meta">
+              <span class="card-rating"><i data-lucide="star" fill="currentColor" style="width: 12px; height: 12px;"></i> 8.7</span>
+              <span>2019</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer" style="padding: 40px 0;">
+    <div class="container" style="text-align: center;">
+      <p class="copyright">&copy; 2026 StreamFlix. All rights reserved. Designed for immersive Anime collection.</p>
+    </div>
+  </footer>
+
+  <script src="data.js"></script><script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Stream sci-fi movies. Watch Interstellar, Inception, Dune: Part Two, and Kalki 2898 AD on StreamFlix.">
+  <title>Sci-Fi Collection - StreamFlix</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+
+  <!-- Floating Particles Canvas -->
+  <canvas id="particle-canvas"></canvas>
+
+  <!-- Navigation Bar -->
+  <nav class="navbar scrolled" id="main-navbar">
+    <div class="container nav-container">
+      <a href="index.html" class="btn btn-secondary btn-sm" id="btn-back">
+        <i data-lucide="arrow-left" style="width: 16px; height: 16px;"></i>
+        <span>Back to Home</span>
+      </a>
+      <a href="index.html" class="logo" id="nav-logo">
+        STREAM<span>FLIX</span>
+      </a>
+    </div>
+  </nav>
+
+  <!-- Hero Spotlight for Sci-Fi -->
+  <section class="hero" id="scifi-spotlight" style="min-height: 80vh; height: 80vh; padding-top: 100px;">
+    <div class="hero-backdrop-container">
+      <img src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?q=80&w=1200&auto=format&fit=crop" 
+           alt="Interstellar Spotlight Backdrop" 
+           class="hero-backdrop" 
+           id="hero-bg-img">
+      <div class="hero-overlay"></div>
+    </div>
+    
+    <div class="ambient-glow glow-red" style="width: 400px; height: 400px; right: 5%; top: 10%; opacity: 0.3;"></div>
+    
+    <div class="container">
+      <div class="hero-content reveal revealed" style="text-align: left; margin: 0;">
+        <div class="hero-badge">
+          <i data-lucide="sparkles" style="width: 14px; height: 14px;"></i>
+          <span>Featured Pick</span>
+        </div>
+        <h1 class="hero-title" style="font-size: clamp(2.2rem, 4.5vw, 3.5rem);">Interstellar</h1>
+        <p class="hero-subtitle" style="font-size: clamp(1rem, 2vw, 1.4rem); margin-bottom: 12px;">Mankind was born on Earth. It was never meant to die here.</p>
+        <p class="hero-desc" style="margin: 0 0 24px 0; max-width: 550px;">When Earth becomes uninhabitable, a team of explorers undertakes the most important mission in human history: traveling beyond this galaxy to discover whether mankind has a future among the stars.</p>
+        
+        <div class="originals-btns">
+          <button class="btn btn-primary" onclick="alert('Playing Interstellar...')">
+            <i data-lucide="play" fill="currentColor"></i>
+            <span>Watch Now</span>
+          </button>
+          <button class="btn btn-secondary" onclick="alert('Added to your watch list.')">
+            <i data-lucide="plus"></i>
+            <span>Add to List</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Sci-Fi Movies Grid Section -->
+  <section class="collection-grid" style="padding-top: 40px;">
+    <div class="container">
+      <div class="section-header reveal revealed">
+        <div class="section-title-wrap">
+          <span class="section-tag">Deep Space & Dimensions</span>
+          <h2 class="section-title">Blockbuster Sci-Fi</h2>
+        </div>
+      </div>
+
+      <div class="movies-grid reveal revealed">
+        <!-- Movie 1 -->
+        <div class="movie-card">
+          <img src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?q=80&w=400&auto=format&fit=crop" alt="Interstellar Poster">
+          <div class="movie-card-overlay">
+            <div class="card-play-btn"><i data-lucide="play" fill="currentColor"></i></div>
+            <h3 class="card-title">Interstellar</h3>
+            <div class="card-meta">
+              <span class="card-rating"><i data-lucide="star" fill="currentColor" style="width: 12px; height: 12px;"></i> 8.7</span>
+              <span>2014</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Movie 2 -->
+        <div class="movie-card">
+          <img src="https://images.unsplash.com/photo-1509198397868-475647b2a1e5?q=80&w=400&auto=format&fit=crop" alt="Inception Poster">
+          <div class="movie-card-overlay">
+            <div class="card-play-btn"><i data-lucide="play" fill="currentColor"></i></div>
+            <h3 class="card-title">Inception</h3>
+            <div class="card-meta">
+              <span class="card-rating"><i data-lucide="star" fill="currentColor" style="width: 12px; height: 12px;"></i> 8.8</span>
+              <span>2010</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Movie 3 -->
+        <div class="movie-card">
+          <img src="https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?q=80&w=400&auto=format&fit=crop" alt="The Matrix Poster">
+          <div class="movie-card-overlay">
+            <div class="card-play-btn"><i data-lucide="play" fill="currentColor"></i></div>
+            <h3 class="card-title">The Matrix</h3>
+            <div class="card-meta">
+              <span class="card-rating"><i data-lucide="star" fill="currentColor" style="width: 12px; height: 12px;"></i> 8.7</span>
+              <span>1999</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Movie 4 -->
+        <div class="movie-card">
+          <img src="https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?q=80&w=400&auto=format&fit=crop" alt="Dune: Part Two Poster">
+          <div class="movie-card-overlay">
+            <div class="card-play-btn"><i data-lucide="play" fill="currentColor"></i></div>
+            <h3 class="card-title">Dune: Part Two</h3>
+            <div class="card-meta">
+              <span class="card-rating"><i data-lucide="star" fill="currentColor" style="width: 12px; height: 12px;"></i> 8.5</span>
+              <span>2024</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Movie 5 -->
+        <div class="movie-card">
+          <img src="https://images.unsplash.com/photo-1509114397022-ed747cca3f65?q=80&w=400&auto=format&fit=crop" alt="Blade Runner 2049 Poster">
+          <div class="movie-card-overlay">
+            <div class="card-play-btn"><i data-lucide="play" fill="currentColor"></i></div>
+            <h3 class="card-title">Blade Runner 2049</h3>
+            <div class="card-meta">
+              <span class="card-rating"><i data-lucide="star" fill="currentColor" style="width: 12px; height: 12px;"></i> 8.0</span>
+              <span>2017</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Movie 6 -->
+        <div class="movie-card">
+          <img src="https://images.unsplash.com/photo-1518709268805-4e9042af9f23?q=80&w=400&auto=format&fit=crop" alt="Arrival Poster">
+          <div class="movie-card-overlay">
+            <div class="card-play-btn"><i data-lucide="play" fill="currentColor"></i></div>
+            <h3 class="card-title">Arrival</h3>
+            <div class="card-meta">
+              <span class="card-rating"><i data-lucide="star" fill="currentColor" style="width: 12px; height: 12px;"></i> 7.9</span>
+              <span>2016</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Movie 7 -->
+        <div class="movie-card">
+          <img src="https://images.unsplash.com/photo-1588872657578-7efd1f1555ed?q=80&w=400&auto=format&fit=crop" alt="Ex Machina Poster">
+          <div class="movie-card-overlay">
+            <div class="card-play-btn"><i data-lucide="play" fill="currentColor"></i></div>
+            <h3 class="card-title">Ex Machina</h3>
+            <div class="card-meta">
+              <span class="card-rating"><i data-lucide="star" fill="currentColor" style="width: 12px; height: 12px;"></i> 7.7</span>
+              <span>2014</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Movie 8 -->
+        <div class="movie-card">
+          <img src="https://images.unsplash.com/photo-1462331940025-496dfbfc7564?q=80&w=400&auto=format&fit=crop" alt="Koi... Mil Gaya Poster">
+          <div class="movie-card-overlay">
+            <div class="card-play-btn"><i data-lucide="play" fill="currentColor"></i></div>
+            <h3 class="card-title">Koi... Mil Gaya</h3>
+            <div class="card-meta">
+              <span class="card-rating"><i data-lucide="star" fill="currentColor" style="width: 12px; height: 12px;"></i> 7.1</span>
+              <span>2003</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Movie 9 -->
+        <div class="movie-card">
+          <img src="https://images.unsplash.com/photo-1607604276583-eef5d076aa5f?q=80&w=400&auto=format&fit=crop" alt="Kalki 2898 AD Poster">
+          <div class="movie-card-overlay">
+            <div class="card-play-btn"><i data-lucide="play" fill="currentColor"></i></div>
+            <h3 class="card-title">Kalki 2898 AD</h3>
+            <div class="card-meta">
+              <span class="card-rating"><i data-lucide="star" fill="currentColor" style="width: 12px; height: 12px;"></i> 7.2</span>
+              <span>2024</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Sci-Fi Webseries Grid Section -->
+  <section class="collection-grid" style="padding-top: 0; padding-bottom: 60px;">
+    <div class="container">
+      <div class="section-header reveal">
+        <div class="section-title-wrap">
+          <span class="section-tag">Bingeworthy</span>
+          <h2 class="section-title">Trending Sci-Fi Series</h2>
+        </div>
+      </div>
+
+      <div class="movies-grid reveal">
+        <!-- Series 1 -->
+        <div class="movie-card">
+          <img src="https://images.unsplash.com/photo-1509198397868-475647b2a1e5?q=80&w=400&auto=format&fit=crop" alt="Stranger Things Poster">
+          <div class="movie-card-overlay">
+            <div class="card-play-btn"><i data-lucide="play" fill="currentColor"></i></div>
+            <h3 class="card-title">Stranger Things</h3>
+            <div class="card-meta">
+              <span class="card-rating"><i data-lucide="star" fill="currentColor" style="width: 12px; height: 12px;"></i> 8.7</span>
+              <span>2016</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Series 2 -->
+        <div class="movie-card">
+          <img src="https://images.unsplash.com/photo-1509248961158-e54f6934749c?q=80&w=400&auto=format&fit=crop" alt="Dark Poster">
+          <div class="movie-card-overlay">
+            <div class="card-play-btn"><i data-lucide="play" fill="currentColor"></i></div>
+            <h3 class="card-title">Dark</h3>
+            <div class="card-meta">
+              <span class="card-rating"><i data-lucide="star" fill="currentColor" style="width: 12px; height: 12px;"></i> 8.7</span>
+              <span>2017</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Series 3 -->
+        <div class="movie-card">
+          <img src="https://images.unsplash.com/photo-1505635552518-3448ff116af3?q=80&w=400&auto=format&fit=crop" alt="Wednesday Poster">
+          <div class="movie-card-overlay">
+            <div class="card-play-btn"><i data-lucide="play" fill="currentColor"></i></div>
+            <h3 class="card-title">Wednesday</h3>
+            <div class="card-meta">
+              <span class="card-rating"><i data-lucide="star" fill="currentColor" style="width: 12px; height: 12px;"></i> 8.0</span>
+              <span>2022</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer" style="padding: 40px 0;">
+    <div class="container" style="text-align: center;">
+      <p class="copyright">&copy; 2026 StreamFlix. All rights reserved. Designed for immersive Sci-Fi collection.</p>
+    </div>
+  </footer>
+
+  <script src="data.js"></script><script src="script.js"></script>
+</body>
+</html>
